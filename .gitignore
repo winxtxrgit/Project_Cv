@@ -22,3 +22,9 @@ runs/
 *.avi
 *.pt
 *.onnx
+
+# Course documents from the teacher (keep local)
+*.pdf
+
+# Outputs from runs
+outputs/
