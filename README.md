@@ -171,6 +171,13 @@ python src/baseline_demo.py             # รันจากโฟลเดอ�
 - **CNR: รถที่โดนเงาต้นไม้บังหรืออยู่ในเงาตรวจไม่เจอ** (เคสยากที่ 2)
 - **accuracy ของ CNR ดูสูงเพราะช่องส่วนใหญ่ว่าง** (27/35 ว่าง) ถ้าระบบตอบ "ว่าง" ทุกช่องก็ได้ 77% แล้ว ควรดู precision/recall ของช่องไม่ว่างด้วย
 
+ภาพผลลัพธ์ (แดง = ว่าง, เขียว = ไม่ว่าง) เก็บไว้ใน `docs/baseline/`:
+
+| | track (ค่าเริ่มต้น) | detect (`tracker=None`) |
+|---|---|---|
+| PKLot | ![](docs/baseline/pklot_baseline_track.jpg) | ![](docs/baseline/pklot_baseline_detect.jpg) |
+| CNR-EXT | ![](docs/baseline/cnr_baseline_track.jpg) | ![](docs/baseline/cnr_baseline_detect.jpg) |
+
 ## baseline ทำงานยังไง
 
 1. วาดกรอบช่องจอดแต่ละช่องเองครั้งเดียว (Ultralytics มีเครื่องมือ `ParkingPtsSelection` ให้คลิกวาด แล้วบันทึกเป็นไฟล์ JSON)
