@@ -1,0 +1,804 @@
+{
+  "locked": {
+    "version": 3,
+    "selected_on": "team",
+    "source": "full2240",
+    "smoother": [
+      1,
+      1,
+      "vote"
+    ],
+    "fusion": {
+      "columns": "detector",
+      "threshold": 0.5
+    }
+  },
+  "dev2": {
+    "images": 120,
+    "locked_system": {
+      "slots": 4777,
+      "accuracy": 0.9960226083315888,
+      "precision": 0.9974892395982783,
+      "recall": 0.9957035445757251,
+      "fp": 7,
+      "fn": 12,
+      "tp": 2781,
+      "tn": 1977
+    },
+    "full2240": {
+      "slots": 4777,
+      "accuracy": 0.9972786267531923,
+      "precision": 0.9978510028653295,
+      "recall": 0.9974937343358395,
+      "fp": 6,
+      "fn": 7,
+      "tp": 2786,
+      "tn": 1978
+    },
+    "temporal": {
+      "slots": 4777,
+      "accuracy": 0.9972786267531923,
+      "precision": 0.9978510028653295,
+      "recall": 0.9974937343358395,
+      "fp": 6,
+      "fn": 7,
+      "tp": 2786,
+      "tn": 1978
+    },
+    "fusion_probe": {
+      "detector-0.5": {
+        "slots": 4777,
+        "accuracy": 0.9976972995603935,
+        "precision": 0.9989239598278336,
+        "recall": 0.9971356963838167,
+        "fp": 3,
+        "fn": 8,
+        "tp": 2785,
+        "tn": 1981
+      },
+      "all-0.5": {
+        "slots": 4777,
+        "accuracy": 0.997487963156793,
+        "precision": 0.9982085274095306,
+        "recall": 0.9974937343358395,
+        "fp": 5,
+        "fn": 7,
+        "tp": 2786,
+        "tn": 1979
+      }
+    },
+    "final": {
+      "slots": 4777,
+      "accuracy": 0.9976972995603935,
+      "precision": 0.9989239598278336,
+      "recall": 0.9971356963838167,
+      "fp": 3,
+      "fn": 8,
+      "tp": 2785,
+      "tn": 1981
+    },
+    "final_vs_locked": {
+      "fixed": 12,
+      "broken": 4,
+      "p_value": 0.0384063720703125
+    },
+    "frames_with_history": 0,
+    "failures_before": {
+      "weather": {
+        "CLOUDY": {
+          "slots": 1600,
+          "fp": 4,
+          "fn": 0
+        },
+        "RAINY": {
+          "slots": 1577,
+          "fp": 2,
+          "fn": 6
+        },
+        "SUNNY": {
+          "slots": 1600,
+          "fp": 1,
+          "fn": 6
+        }
+      },
+      "camera": {
+        "UFPR05": {
+          "slots": 4777,
+          "fp": 7,
+          "fn": 12
+        }
+      },
+      "slot_size": {
+        "far (small)": {
+          "slots": 1553,
+          "fp": 5,
+          "fn": 9
+        },
+        "middle": {
+          "slots": 1545,
+          "fp": 1,
+          "fn": 1
+        },
+        "near (large)": {
+          "slots": 1679,
+          "fp": 1,
+          "fn": 2
+        }
+      }
+    },
+    "failures_final": {
+      "weather": {
+        "CLOUDY": {
+          "slots": 1600,
+          "fp": 1,
+          "fn": 0
+        },
+        "RAINY": {
+          "slots": 1577,
+          "fp": 0,
+          "fn": 5
+        },
+        "SUNNY": {
+          "slots": 1600,
+          "fp": 2,
+          "fn": 3
+        }
+      },
+      "camera": {
+        "UFPR05": {
+          "slots": 4777,
+          "fp": 3,
+          "fn": 8
+        }
+      },
+      "slot_size": {
+        "far (small)": {
+          "slots": 1553,
+          "fp": 1,
+          "fn": 6
+        },
+        "middle": {
+          "slots": 1545,
+          "fp": 0,
+          "fn": 1
+        },
+        "near (large)": {
+          "slots": 1679,
+          "fp": 2,
+          "fn": 1
+        }
+      }
+    }
+  },
+  "team": {
+    "images": 102,
+    "locked_system": {
+      "slots": 9705,
+      "accuracy": 0.9799072642967542,
+      "precision": 0.9839348079161816,
+      "recall": 0.9710477941176471,
+      "fp": 69,
+      "fn": 126,
+      "tp": 4226,
+      "tn": 5284
+    },
+    "full2240": {
+      "slots": 9705,
+      "accuracy": 0.983204533745492,
+      "precision": 0.9811624167240983,
+      "recall": 0.9813878676470589,
+      "fp": 82,
+      "fn": 81,
+      "tp": 4271,
+      "tn": 5271
+    },
+    "temporal": {
+      "slots": 9705,
+      "accuracy": 0.983204533745492,
+      "precision": 0.9811624167240983,
+      "recall": 0.9813878676470589,
+      "fp": 82,
+      "fn": 81,
+      "tp": 4271,
+      "tn": 5271
+    },
+    "fusion_probe": {
+      "detector-0.5": {
+        "slots": 9705,
+        "accuracy": 0.9878413189077795,
+        "precision": 0.9916395726892708,
+        "recall": 0.9811580882352942,
+        "fp": 36,
+        "fn": 82,
+        "tp": 4270,
+        "tn": 5317
+      },
+      "all-0.5": {
+        "slots": 9705,
+        "accuracy": 0.987017001545595,
+        "precision": 0.9895736793327155,
+        "recall": 0.9813878676470589,
+        "fp": 45,
+        "fn": 81,
+        "tp": 4271,
+        "tn": 5308
+      }
+    },
+    "final": {
+      "slots": 9705,
+      "accuracy": 0.9878413189077795,
+      "precision": 0.9916395726892708,
+      "recall": 0.9811580882352942,
+      "fp": 36,
+      "fn": 82,
+      "tp": 4270,
+      "tn": 5317
+    },
+    "final_vs_locked": {
+      "fixed": 138,
+      "broken": 61,
+      "p_value": 2.457934887013209e-08
+    },
+    "frames_with_history": 0,
+    "failures_before": {
+      "weather": {
+        "CLOUDY": {
+          "slots": 3399,
+          "fp": 15,
+          "fn": 53
+        },
+        "RAINY": {
+          "slots": 3399,
+          "fp": 17,
+          "fn": 32
+        },
+        "SUNNY": {
+          "slots": 2907,
+          "fp": 37,
+          "fn": 41
+        }
+      },
+      "camera": {
+        "PUCPR": {
+          "slots": 9705,
+          "fp": 69,
+          "fn": 126
+        }
+      },
+      "slot_size": {
+        "far (small)": {
+          "slots": 3199,
+          "fp": 32,
+          "fn": 37
+        },
+        "middle": {
+          "slots": 3201,
+          "fp": 27,
+          "fn": 42
+        },
+        "near (large)": {
+          "slots": 3305,
+          "fp": 10,
+          "fn": 47
+        }
+      }
+    },
+    "failures_final": {
+      "weather": {
+        "CLOUDY": {
+          "slots": 3399,
+          "fp": 5,
+          "fn": 35
+        },
+        "RAINY": {
+          "slots": 3399,
+          "fp": 11,
+          "fn": 27
+        },
+        "SUNNY": {
+          "slots": 2907,
+          "fp": 20,
+          "fn": 20
+        }
+      },
+      "camera": {
+        "PUCPR": {
+          "slots": 9705,
+          "fp": 36,
+          "fn": 82
+        }
+      },
+      "slot_size": {
+        "far (small)": {
+          "slots": 3199,
+          "fp": 14,
+          "fn": 7
+        },
+        "middle": {
+          "slots": 3201,
+          "fp": 10,
+          "fn": 19
+        },
+        "near (large)": {
+          "slots": 3305,
+          "fp": 12,
+          "fn": 56
+        }
+      }
+    }
+  },
+  "cnr": {
+    "images": 108,
+    "locked_system": {
+      "slots": 3840,
+      "accuracy": 0.9794270833333333,
+      "precision": 0.9770642201834863,
+      "recall": 0.9825730394669401,
+      "fp": 45,
+      "fn": 34,
+      "tp": 1917,
+      "tn": 1844
+    },
+    "full2240": {
+      "slots": 3840,
+      "accuracy": 0.9765625,
+      "precision": 0.9725749111223971,
+      "recall": 0.981547924141466,
+      "fp": 54,
+      "fn": 36,
+      "tp": 1915,
+      "tn": 1835
+    },
+    "temporal": {
+      "slots": 3840,
+      "accuracy": 0.9765625,
+      "precision": 0.9725749111223971,
+      "recall": 0.981547924141466,
+      "fp": 54,
+      "fn": 36,
+      "tp": 1915,
+      "tn": 1835
+    },
+    "fusion_probe": {
+      "detector-0.5": {
+        "slots": 3840,
+        "accuracy": 0.9791666666666666,
+        "precision": 0.9844640082858622,
+        "recall": 0.9743721168631471,
+        "fp": 30,
+        "fn": 50,
+        "tp": 1901,
+        "tn": 1859
+      },
+      "all-0.5": {
+        "slots": 3840,
+        "accuracy": 0.9822916666666667,
+        "precision": 0.9840616966580977,
+        "recall": 0.9810353664787289,
+        "fp": 31,
+        "fn": 37,
+        "tp": 1914,
+        "tn": 1858
+      }
+    },
+    "final": {
+      "slots": 3840,
+      "accuracy": 0.9791666666666666,
+      "precision": 0.9844640082858622,
+      "recall": 0.9743721168631471,
+      "fp": 30,
+      "fn": 50,
+      "tp": 1901,
+      "tn": 1859
+    },
+    "final_vs_locked": {
+      "fixed": 32,
+      "broken": 33,
+      "p_value": 0.5978414999033008
+    },
+    "frames_with_history": 0,
+    "failures_before": {
+      "weather": {
+        "OVERCAST": {
+          "slots": 1280,
+          "fp": 7,
+          "fn": 14
+        },
+        "RAINY": {
+          "slots": 1280,
+          "fp": 14,
+          "fn": 5
+        },
+        "SUNNY": {
+          "slots": 1280,
+          "fp": 24,
+          "fn": 15
+        }
+      },
+      "camera": {
+        "camera1": {
+          "slots": 420,
+          "fp": 19,
+          "fn": 11
+        },
+        "camera2": {
+          "slots": 108,
+          "fp": 0,
+          "fn": 1
+        },
+        "camera3": {
+          "slots": 252,
+          "fp": 4,
+          "fn": 2
+        },
+        "camera4": {
+          "slots": 444,
+          "fp": 0,
+          "fn": 1
+        },
+        "camera5": {
+          "slots": 552,
+          "fp": 4,
+          "fn": 3
+        },
+        "camera6": {
+          "slots": 528,
+          "fp": 3,
+          "fn": 8
+        },
+        "camera7": {
+          "slots": 552,
+          "fp": 9,
+          "fn": 0
+        },
+        "camera8": {
+          "slots": 648,
+          "fp": 6,
+          "fn": 8
+        },
+        "camera9": {
+          "slots": 336,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "slot_size": {
+        "far (small)": {
+          "slots": 576,
+          "fp": 20,
+          "fn": 15
+        },
+        "middle": {
+          "slots": 1908,
+          "fp": 11,
+          "fn": 14
+        },
+        "near (large)": {
+          "slots": 1356,
+          "fp": 14,
+          "fn": 5
+        }
+      }
+    },
+    "failures_final": {
+      "weather": {
+        "OVERCAST": {
+          "slots": 1280,
+          "fp": 5,
+          "fn": 17
+        },
+        "RAINY": {
+          "slots": 1280,
+          "fp": 7,
+          "fn": 12
+        },
+        "SUNNY": {
+          "slots": 1280,
+          "fp": 18,
+          "fn": 21
+        }
+      },
+      "camera": {
+        "camera1": {
+          "slots": 420,
+          "fp": 16,
+          "fn": 14
+        },
+        "camera2": {
+          "slots": 108,
+          "fp": 1,
+          "fn": 1
+        },
+        "camera3": {
+          "slots": 252,
+          "fp": 2,
+          "fn": 7
+        },
+        "camera4": {
+          "slots": 444,
+          "fp": 1,
+          "fn": 3
+        },
+        "camera5": {
+          "slots": 552,
+          "fp": 0,
+          "fn": 2
+        },
+        "camera6": {
+          "slots": 528,
+          "fp": 3,
+          "fn": 8
+        },
+        "camera7": {
+          "slots": 552,
+          "fp": 7,
+          "fn": 0
+        },
+        "camera8": {
+          "slots": 648,
+          "fp": 0,
+          "fn": 7
+        },
+        "camera9": {
+          "slots": 336,
+          "fp": 0,
+          "fn": 8
+        }
+      },
+      "slot_size": {
+        "far (small)": {
+          "slots": 576,
+          "fp": 16,
+          "fn": 17
+        },
+        "middle": {
+          "slots": 1908,
+          "fp": 3,
+          "fn": 23
+        },
+        "near (large)": {
+          "slots": 1356,
+          "fp": 11,
+          "fn": 10
+        }
+      }
+    }
+  },
+  "cnr2": {
+    "images": 216,
+    "locked_system": {
+      "slots": 7680,
+      "accuracy": 0.9825520833333333,
+      "precision": 0.983955938697318,
+      "recall": 0.983955938697318,
+      "fp": 67,
+      "fn": 67,
+      "tp": 4109,
+      "tn": 3437
+    },
+    "full2240": {
+      "slots": 7680,
+      "accuracy": 0.9809895833333333,
+      "precision": 0.9802192564346998,
+      "recall": 0.9849137931034483,
+      "fp": 83,
+      "fn": 63,
+      "tp": 4113,
+      "tn": 3421
+    },
+    "temporal": {
+      "slots": 7680,
+      "accuracy": 0.9809895833333333,
+      "precision": 0.9802192564346998,
+      "recall": 0.9849137931034483,
+      "fp": 83,
+      "fn": 63,
+      "tp": 4113,
+      "tn": 3421
+    },
+    "fusion_probe": {
+      "detector-0.5": {
+        "slots": 7680,
+        "accuracy": 0.981640625,
+        "precision": 0.988144205177837,
+        "recall": 0.9779693486590039,
+        "fp": 49,
+        "fn": 92,
+        "tp": 4084,
+        "tn": 3455
+      },
+      "all-0.5": {
+        "slots": 7680,
+        "accuracy": 0.983984375,
+        "precision": 0.9872565520557827,
+        "recall": 0.9832375478927203,
+        "fp": 53,
+        "fn": 70,
+        "tp": 4106,
+        "tn": 3451
+      }
+    },
+    "final": {
+      "slots": 7680,
+      "accuracy": 0.981640625,
+      "precision": 0.988144205177837,
+      "recall": 0.9779693486590039,
+      "fp": 49,
+      "fn": 92,
+      "tp": 4084,
+      "tn": 3455
+    },
+    "final_vs_locked": {
+      "fixed": 54,
+      "broken": 61,
+      "p_value": 0.7720929852224043
+    },
+    "frames_with_history": 0,
+    "failures_before": {
+      "weather": {
+        "OVERCAST": {
+          "slots": 2560,
+          "fp": 21,
+          "fn": 29
+        },
+        "RAINY": {
+          "slots": 2560,
+          "fp": 17,
+          "fn": 14
+        },
+        "SUNNY": {
+          "slots": 2560,
+          "fp": 29,
+          "fn": 24
+        }
+      },
+      "camera": {
+        "camera1": {
+          "slots": 840,
+          "fp": 16,
+          "fn": 22
+        },
+        "camera2": {
+          "slots": 216,
+          "fp": 3,
+          "fn": 0
+        },
+        "camera3": {
+          "slots": 504,
+          "fp": 12,
+          "fn": 5
+        },
+        "camera4": {
+          "slots": 888,
+          "fp": 0,
+          "fn": 4
+        },
+        "camera5": {
+          "slots": 1104,
+          "fp": 5,
+          "fn": 1
+        },
+        "camera6": {
+          "slots": 1056,
+          "fp": 5,
+          "fn": 5
+        },
+        "camera7": {
+          "slots": 1104,
+          "fp": 8,
+          "fn": 6
+        },
+        "camera8": {
+          "slots": 1296,
+          "fp": 10,
+          "fn": 12
+        },
+        "camera9": {
+          "slots": 672,
+          "fp": 8,
+          "fn": 12
+        }
+      },
+      "slot_size": {
+        "far (small)": {
+          "slots": 1152,
+          "fp": 18,
+          "fn": 32
+        },
+        "middle": {
+          "slots": 3816,
+          "fp": 20,
+          "fn": 26
+        },
+        "near (large)": {
+          "slots": 2712,
+          "fp": 29,
+          "fn": 9
+        }
+      }
+    },
+    "failures_final": {
+      "weather": {
+        "OVERCAST": {
+          "slots": 2560,
+          "fp": 9,
+          "fn": 36
+        },
+        "RAINY": {
+          "slots": 2560,
+          "fp": 9,
+          "fn": 19
+        },
+        "SUNNY": {
+          "slots": 2560,
+          "fp": 31,
+          "fn": 37
+        }
+      },
+      "camera": {
+        "camera1": {
+          "slots": 840,
+          "fp": 15,
+          "fn": 22
+        },
+        "camera2": {
+          "slots": 216,
+          "fp": 4,
+          "fn": 0
+        },
+        "camera3": {
+          "slots": 504,
+          "fp": 3,
+          "fn": 10
+        },
+        "camera4": {
+          "slots": 888,
+          "fp": 0,
+          "fn": 6
+        },
+        "camera5": {
+          "slots": 1104,
+          "fp": 3,
+          "fn": 1
+        },
+        "camera6": {
+          "slots": 1056,
+          "fp": 4,
+          "fn": 10
+        },
+        "camera7": {
+          "slots": 1104,
+          "fp": 11,
+          "fn": 9
+        },
+        "camera8": {
+          "slots": 1296,
+          "fp": 1,
+          "fn": 8
+        },
+        "camera9": {
+          "slots": 672,
+          "fp": 8,
+          "fn": 26
+        }
+      },
+      "slot_size": {
+        "far (small)": {
+          "slots": 1152,
+          "fp": 14,
+          "fn": 26
+        },
+        "middle": {
+          "slots": 3816,
+          "fp": 10,
+          "fn": 37
+        },
+        "near (large)": {
+          "slots": 2712,
+          "fp": 25,
+          "fn": 29
+        }
+      }
+    }
+  }
+}

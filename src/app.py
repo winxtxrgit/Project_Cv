@@ -1,24 +1,19 @@
-"""Gradio demo for one camera with slot polygons in source-pixel coordinates."""
+"""Gradio demo for one camera with slot polygons in source-pixel coordinates.
+
+Image tab: one frame. Live and video tabs: every frame, with per-slot smoothing over time.
+"""
 import argparse
 import json
 import math
 import tempfile
-from functools import lru_cache
+import time
 from pathlib import Path
 
 import cv2
 import numpy as np
-from ultralytics import YOLO
 
-from baseline_demo import CNR_IMAGE, MODEL, OUT, PKLOT_IMAGE, ROOT
-from evaluate import load_texture, predict
-
-
-@lru_cache(maxsize=1)
-def runtime():
-    config = json.loads((ROOT / "docs/experiments/locked.json").read_text())
-    return (None if config == "lbp" else YOLO(MODEL),
-            load_texture() if config == "lbp" else None, config)
+from baseline_demo import CNR_IMAGE, OUT, PKLOT_IMAGE
+from system import system
 
 
 def read_regions(filename):
@@ -38,15 +33,20 @@ def read_regions(filename):
     return slots
 
 
-def annotate(frame, slots):
-    occupied = predict(frame, slots, *runtime())
+def annotate(frame, slots, smoother=None):
+    start = time.perf_counter()
+    occupied = system().frame_states(frame, slots)
+    if smoother is not None:
+        occupied = smoother.update(occupied)
+    fps = 1 / max(1e-6, time.perf_counter() - start)
     result = frame.copy()
     for (sid, points, _), state in zip(slots, occupied):
         polygon = np.asarray(points, np.int32)
         color = (60, 195, 65) if state else (50, 80, 230)
         cv2.polylines(result, [polygon], True, color, 2)
         cv2.putText(result, str(sid), tuple(polygon[0]), cv2.FONT_HERSHEY_SIMPLEX, 0.45, color, 1)
-    return result, f"ว่าง {len(slots) - sum(occupied)} ช่อง · มีรถ {sum(occupied)} ช่อง"
+    free = len(slots) - int(sum(occupied))
+    return result, f"ว่าง {free} ช่อง · มีรถ {len(slots) - free} ช่อง · {fps:.1f} FPS (CPU)"
 
 
 def image_demo(rgb, regions):
@@ -56,10 +56,23 @@ def image_demo(rgb, regions):
     return cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), counts
 
 
+def live_demo(rgb, regions, smoother):
+    """One webcam frame. The smoother lives in gr.State, so each browser tab has its own."""
+    if rgb is None:
+        return None, "", smoother
+    if not regions:  # the webcam can start before the JSON is chosen
+        return rgb, "กรุณาเลือกไฟล์กรอบช่องจอด (.json) ก่อน", smoother
+    if smoother is None:
+        smoother = system().new_smoother()
+    frame, counts = annotate(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), read_regions(regions), smoother)
+    return cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), counts, smoother
+
+
 def video_demo(path, regions):
     slots = read_regions(regions)
     if not path:
         raise ValueError("กรุณาเลือกวิดีโอ")
+    smoother = system().new_smoother()
     capture = cv2.VideoCapture(path)
     writer = None
     target = None
@@ -75,7 +88,7 @@ def video_demo(path, regions):
         if not writer.isOpened():
             raise ValueError("เปิดตัวเขียนวิดีโอไม่ได้")
         while ok:
-            output, counts = annotate(frame, slots)
+            output, counts = annotate(frame, slots, smoother)
             writer.write(output)
             ok, frame = capture.read()
     except Exception:
@@ -92,7 +105,8 @@ def video_demo(path, regions):
 def build():
     import gradio as gr
     with gr.Blocks(title="Parking at a new place") as app:
-        gr.Markdown("# ตรวจช่องจอดรถ\nเลือกกรอบช่องจอดของกล้องให้ตรงกับความละเอียดภาพ · แดง = ว่าง · เขียว = มีรถ")
+        gr.Markdown("# ตรวจช่องจอดรถ\nเลือกกรอบช่องจอดของกล้องให้ตรงกับความละเอียดภาพ · แดง = ว่าง · เขียว = มีรถ"
+                    f"\n\nระบบ: {system().describe()}")
         regions = gr.File(label="กรอบช่องจอด (.json)", file_types=[".json"], type="filepath")
         with gr.Tab("ภาพ"):
             image = gr.Image(label="ภาพจากกล้อง", type="numpy")
@@ -108,9 +122,11 @@ def build():
         with gr.Tab("กล้องสด"):
             live = gr.Image(label="กล้อง", sources=["webcam"], type="numpy", streaming=True)
             live_result = gr.Image(label="ผลรายเฟรม")
-            live_counts = gr.Textbox(label="จำนวนช่อง")
-            live.stream(image_demo, [live, regions], [live_result, live_counts],
+            live_counts = gr.Textbox(label="จำนวนช่อง (smooth ตามเวลา)")
+            smoother = gr.State(None)
+            live.stream(live_demo, [live, regions, smoother], [live_result, live_counts, smoother],
                         stream_every=0.5, concurrency_limit=1)
+            regions.change(lambda: None, None, smoother)  # new camera file -> fresh history
         with gr.Tab("วิดีโอ"):
             video = gr.Video(label="ไฟล์วิดีโอ", sources=["upload", "webcam"])
             run = gr.Button("ตรวจทุกเฟรม")

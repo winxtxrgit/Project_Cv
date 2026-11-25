@@ -20,7 +20,7 @@ def main():
             paths = [p for p in (PK / "UFPR04" / weather).rglob("*.jpg") if p not in excluded]
             paths.sort(key=lambda p: hashlib.sha256(p.relative_to(DATA).as_posix().encode()).digest())
             for path in paths[:100]:
-                writer.writerow([path.relative_to(DATA), weather, "pending"])
+                writer.writerow([path.relative_to(DATA).as_posix(), weather, "pending"])
     with (DEST / "dev_slots.csv").open() as f:
         rows = list(csv.DictReader(f))
     with (DEST / "dev_track.csv").open() as f:
