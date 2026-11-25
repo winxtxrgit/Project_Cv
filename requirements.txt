@@ -1,0 +1,8 @@
+ultralytics==8.4.216
+opencv-python==5.1.0.95
+numpy==2.5.4
+scipy==1.18.1
+scikit-image==0.26.0
+scikit-learn==1.9.1
+lap
+gradio>=6,<7
