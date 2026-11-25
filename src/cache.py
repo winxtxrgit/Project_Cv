@@ -19,14 +19,19 @@ def _key(path, tag):
     return CACHE / tag / (hashlib.sha256(name.encode()).hexdigest()[:24] + ".npy")
 
 
-def cached_boxes(model, path, image, size, slots=None, contrast=False):
-    """Full-image boxes when slots is None, otherwise boxes from the slot ROI crop."""
-    tag = ("clahe_" if contrast else "") + (f"full{size}" if slots is None else f"roi{size}")
+def cached_boxes(model, path, image, size, slots=None, contrast=False, augment=False):
+    """Full-image boxes when slots is None, otherwise boxes from the slot ROI crop.
+
+    augment=True is Ultralytics test-time augmentation (flip + two smaller scales).
+    """
+    tag = ("clahe_" if contrast else "") + ("tta_" if augment else "") + (
+        f"full{size}" if slots is None else f"roi{size}")
     file = _key(path, tag)
     if file.exists():
         return np.load(file)
     frame = clahe(image) if contrast else image
-    boxes = vehicle_boxes(model, frame, size) if slots is None else vehicle_boxes_roi(model, frame, slots, size)
+    boxes = (vehicle_boxes(model, frame, size, augment) if slots is None
+             else vehicle_boxes_roi(model, frame, slots, size))
     file.parent.mkdir(parents=True, exist_ok=True)
     np.save(file, boxes)
     return boxes

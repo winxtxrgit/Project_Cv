@@ -61,9 +61,26 @@ def clahe(image, clip=2.0, tiles=8):
     return cv2.cvtColor(lab, cv2.COLOR_LAB2BGR)
 
 
-def vehicle_boxes(model, image, size):
-    return model.predict(image, imgsz=size, conf=0.04, classes=VEHICLES,
+def vehicle_boxes(model, image, size, augment=False):
+    return model.predict(image, imgsz=size, conf=0.04, classes=VEHICLES, augment=augment,
                          device="cpu", verbose=False)[0].boxes.data.cpu().numpy()
+
+
+def slot_widths(slots):
+    """Short side of each slot's minimum-area rectangle, in source pixels (about one car width)."""
+    return np.array([min(cv2.minAreaRect(np.asarray(p, np.float32))[1]) for _, p, _ in slots])
+
+
+def adaptive_size(image_shape, slots, target, quantile=10, low=640, high=2880):
+    """Input size that makes the narrow (far) slots about `target` pixels wide after resizing.
+
+    A fixed imgsz gives different car sizes on different cameras: at 1600 a PUCPR slot is
+    ~49 px wide but a CNRPark-EXT slot ~104 px. The slot polygons are known for every camera
+    at install time, so the scale can follow the camera instead of being one number.
+    """
+    width = max(1.0, float(np.percentile(slot_widths(slots), quantile)))
+    size = max(image_shape[:2]) * target / width
+    return int(np.clip(np.ceil(size / 32) * 32, low, high))
 
 
 def slots_roi(slots, shape, pad=0.06):

@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from parking import (appearance_features, detector_features, match_scores, match_slots, roi_size,
-                     slots_roi, texture_features)
+from parking import (adaptive_size, appearance_features, detector_features, match_scores, match_slots,
+                     roi_size, slot_widths, slots_roi, texture_features)
 from temporal import SlotSmoother, smooth_sequence
 
 SLOT_A = ("A", [[100, 100], [140, 100], [140, 180], [100, 180]], None)
@@ -28,6 +28,20 @@ class RoiCrop(unittest.TestCase):
         # Half the width of a 1280-wide frame at 1600 -> 800 px at 1.25x = 800
         self.assertEqual(roi_size((720, 1280, 3), (0, 0, 640, 300), 1600), 800)
         self.assertEqual(roi_size((720, 1280, 3), (0, 0, 10, 10), 1600), 64)
+
+
+class AdaptiveScale(unittest.TestCase):
+    def test_slot_width_is_short_side(self):
+        self.assertEqual(list(slot_widths([SLOT_A, SLOT_B])), [40, 40])  # 40 x 80 slots
+
+    def test_size_makes_narrow_slots_target_wide(self):
+        # 40 px slots in a 1280 frame, target 60 px -> 1280 * 60 / 40 = 1920
+        self.assertEqual(adaptive_size((720, 1280, 3), [SLOT_A, SLOT_B], 60), 1920)
+
+    def test_size_is_clipped_and_stride_aligned(self):
+        self.assertEqual(adaptive_size((720, 1280, 3), [SLOT_A], 1000), 2880)
+        self.assertEqual(adaptive_size((720, 1280, 3), [SLOT_A], 1), 640)
+        self.assertEqual(adaptive_size((750, 1000, 3), [SLOT_A], 61) % 32, 0)
 
 
 class Matching(unittest.TestCase):
