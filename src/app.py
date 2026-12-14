@@ -15,6 +15,8 @@ import numpy as np
 from baseline_demo import CNR_IMAGE, OUT, PKLOT_IMAGE
 from system import system
 
+DEMO = Path(__file__).resolve().parents[1] / "demo/acpds"
+
 
 def read_regions(filename):
     if not filename:
@@ -114,8 +116,10 @@ def build():
             result = gr.Image(label="สถานะรายช่อง")
             counts = gr.Textbox(label="จำนวนช่อง")
             button.click(image_demo, [image, regions], [result, counts])
-            examples = [[str(path), str(region)] for path, region in
-                        [(PKLOT_IMAGE, OUT / "pklot_regions.json"), (CNR_IMAGE, OUT / "cnr_regions.json")]
+            pairs = [(PKLOT_IMAGE, OUT / "pklot_regions.json"), (CNR_IMAGE, OUT / "cnr_regions.json")]
+            # M2 own test set (ACPDS, MIT): images resized to 2000x1500 with matching slot JSON
+            pairs += [(p, p.with_suffix(".json")) for p in sorted(DEMO.glob("*.jpg"))]
+            examples = [[str(path), str(region)] for path, region in pairs
                         if path.is_file() and region.is_file()]
             if examples:
                 gr.Examples(examples, inputs=[image, regions], label="ตัวอย่างพร้อมกรอบช่องจอด")
