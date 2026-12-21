@@ -28,3 +28,14 @@ runs/
 
 # Outputs from runs
 outputs/
+
+# Team 6 (CNR-EXT): caches, weights and generated images are rebuilt by the scripts;
+# the instructor's kit (run_baseline.py, score.py, lists, guide) is not ours to publish
+team6/**/cache/
+*.npz
+*.npy
+*.pt
+team6/for_students/
+team6/**/results/examples/
+team6/results/error_analysis/*.jpg
+team6/*_gt.png

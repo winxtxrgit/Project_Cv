@@ -1,0 +1,49 @@
+{
+ "D_t0.05": {
+  "err": 14.61,
+  "hard": 43.3,
+  "per_cam": {
+   "camera2": 8.7,
+   "camera3": 14.8,
+   "camera4": 14.5,
+   "camera5": 18.2,
+   "camera8": 14.5,
+   "camera9": 10.4
+  },
+  "signed": 395
+ },
+ "C+D_t0.35": {
+  "err": 5.09,
+  "hard": 12.5,
+  "per_cam": {
+   "camera2": 6.0,
+   "camera3": 7.2,
+   "camera4": 5.0,
+   "camera5": 5.8,
+   "camera8": 3.5,
+   "camera9": 5.6
+  },
+  "signed": 38
+ },
+ "C+D_LOCO": {
+  "err": 5.36,
+  "hard": 12.9,
+  "per_cam": {
+   "camera2": 6.0,
+   "camera3": 7.2,
+   "camera4": 5.0,
+   "camera5": 5.8,
+   "camera8": 3.7,
+   "camera9": 6.9
+  },
+  "signed": 28
+ },
+ "C+D_loco_t": {
+  "2": 0.35,
+  "3": 0.35,
+  "4": 0.35,
+  "5": 0.35,
+  "8": 0.4,
+  "9": 0.2
+ }
+}
