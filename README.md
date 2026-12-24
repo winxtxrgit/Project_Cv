@@ -12,11 +12,11 @@ Computer Vision 312-3305 · Team project (35% ของเกรด) · หั�
 
 ## สมาชิกกลุ่ม
 
-| ชื่อ | รหัสนักศึกษา | GitHub |
-|---|---|---|
-| นาย อภิสักก์ คงภักดี | 6710301009 | [Kong19565](https://github.com/Kong19565) |
-| นาย ธนัท จงธีรธนโชติ | 6710301032 | [winxtxrgit](https://github.com/winxtxrgit) (เจ้าของ repo) |
-| นาย สุรเชษฐ์ นรขุน | 6710301030 | [ten101popo](https://github.com/ten101popo) |
+| ชื่อ | GitHub |
+|---|---|
+| นาย อภิสักก์ คงภักดี | [Kong19565](https://github.com/Kong19565) |
+| นาย ธนัท จงธีรธนโชติ | [winxtxrgit](https://github.com/winxtxrgit) (เจ้าของ repo) |
+| นาย สุรเชษฐ์ นรขุน | [ten101popo](https://github.com/ten101popo) |
 
 Repo: https://github.com/winxtxrgit/Project_Cv
 
