@@ -2,6 +2,8 @@
 
 Computer Vision 312-3305 · Team project (35% ของเกรด) · หัวข้อที่ 6 จาก 10 (ดูทั้งหมดใน `project_options.md`)
 
+ระบบนับช่องว่างบน CNRPark+EXT ตามคู่มือฉบับ 21 ธ.ค. 2026 อยู่ที่ [`cnrpark/`](cnrpark/README.md)
+
 ที่มา: Team Project Guide — Vision-in-the-Loop (14 หน้า) และ Lecture 3 สไลด์ 55–63
 
 ## ผลระบบที่พัฒนาแล้ว
@@ -16,7 +18,7 @@ Computer Vision 312-3305 · Team project (35% ของเกรด) · หั�
 | นาย ธนัท จงธีรธนโชติ | [winxtxrgit](https://github.com/winxtxrgit) (เจ้าของ repo) |
 | นาย สุรเชษฐ์ นรขุน | [ten101popo](https://github.com/ten101popo) |
 
-Repo: https://github.com/winxtxrgit/Project_Cv (private)
+Repo: https://github.com/winxtxrgit/Project_Cv
 
 **การลงทะเบียน:** ส่ง Google Form แล้ว (23 พ.ย. 2026) รอรายชื่อสุดท้ายใน LMS (หนึ่งหัวข้อได้ทีมเดียว ใครส่งก่อนได้ก่อน)
 
