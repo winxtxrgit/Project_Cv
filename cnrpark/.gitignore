@@ -1,0 +1,19 @@
+# our own small weights are part of the repo (the .gitignore above leaves out every *.pt)
+!slotnet.pt
+!slotnet_night.pt
+!expert_line.pt
+# made or downloaded by the scripts
+yolo11n.pt
+dinov2_small.pt
+*.pth
+boxes/
+failures/
+# files of the course: ask the teacher, do not share them here
+run_baseline.py
+score.py
+test_list.txt
+tuning_list.txt
+gt_*.csv
+hard_list.txt
+cameras_picture.jpg
+demo_data/
