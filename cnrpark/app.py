@@ -1,6 +1,6 @@
 """Team 6 - Gradio app: one parking picture in, coloured slots and the number of free slots out.
 
-It calls open_picture() and busy_lot(), the same code that method_f.py uses for the score.
+It calls open_picture() and busy_any_light(), the same code that method_g.py uses for the score.
 It reads only cameraN.csv (where the slots are), never the label file.
 
 Usage:  python app.py [DATA_FOLDER]      then open http://127.0.0.1:7860
@@ -15,11 +15,11 @@ import cv2
 import gradio as gr
 import numpy as np
 
-from expert import ask_expert, load_expert
+from expert import load_expert
 from method_a import open_picture
 from method_d import slot_light
 from method_e import DARK
-from method_f import busy_lot, load_quick
+from method_g import busy_any_light, load_both, warm_up
 from run_baseline import load_slots
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,9 +39,8 @@ def paint(image, slots, busy):
 
 
 def make_app(root):
-    nets, expert, blank, some = load_quick(), load_expert(), np.zeros((750, 1000, 3), np.uint8), load_slots(root, 1)[:9]
-    busy_lot(blank, some, nets, expert)                                # warm-up, so the first click is not slow
-    ask_expert(blank, some, expert)
+    nets, expert = load_both(), load_expert()
+    warm_up(np.zeros((750, 1000, 3), np.uint8), load_slots(root, 1)[:9], nets, expert)      # so the first click is not slow
 
     def count(path, camera):
         if not path:
@@ -56,7 +55,7 @@ def make_app(root):
             raise gr.Error("ภาพนี้เป็นสีเดียวทั้งภาพ มองไม่เห็นลานจอด")
         slots = load_slots(root, int(camera.replace("camera", "")))
         start = time.perf_counter()
-        busy = busy_lot(image, slots, nets, expert)
+        busy = busy_any_light(image, slots, nets, expert)
         seconds = time.perf_counter() - start
         free = int((~busy).sum())
         text = (f"# ว่าง {free} ช่อง\nจากทั้งหมด {len(slots)} ช่อง · มีรถ {len(slots) - free} ช่อง · "
