@@ -8,6 +8,8 @@ Computer Vision 312-3305 · Team project (35% ของเกรด) · หั�
 
 ระบบใช้ YOLO26n บน CPU ตรวจรถที่ความละเอียด 1600 แล้วจับคู่กรอบรถกับช่องจอดแบบหนึ่งต่อหนึ่ง เลือกค่าบน PKLot UFPR05 ก่อนทดสอบ ได้ accuracy **97.91% บน PUCPR 102 ภาพ** และ **97.94% บน CNRPark-EXT 108 ภาพจาก 9 กล้อง** รายงานการทดลองมีผลของ tracker, detect และ LBP+kNN รวมทั้งข้อผิดพลาดแยกรายกล้อง ดู [ผลทดลองและวิธีรัน](docs/experiments/README.md)
 
+**การปรับปรุงรอบต่อมา (25 พ.ย.):** ลองครบ 3 เส้นทาง (classical: CLAHE/ROI/ขนาดภาพ, temporal smoothing, ML fusion) ด้วยกฎ McNemar p < 0.05 วิธีที่ดีที่สุด (v4: ปรับขนาด input ตามกล้อง + TTA + fusion) ลด error บน PUCPR 67% (195 → 65 ช่อง) แต่ **ไม่ช่วยบน CNRPark-EXT** ทั้ง 3 ชุด (รวม 648 ภาพ) และช้าลงจาก 6.8 เป็น 1.4 FPS จึงยังใช้ระบบเดิมในเว็บแอป error ที่เหลือบนลานใหม่ส่วนใหญ่มาจากต้นไม้บัง เลนส์ฝ้า และกลางคืน ซึ่งไม่มีใน PKLot ดู [experiment log](docs/experiments/improvements/README.md) และ [ร่าง deployment design](docs/deployment_design.md)
+
 ## สมาชิกกลุ่ม
 
 | ชื่อ | GitHub |

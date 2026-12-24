@@ -1,0 +1,234 @@
+{
+  "rule": "adopt if one-sided exact McNemar p < 0.05 vs current system on team",
+  "select_images": 102,
+  "boxes": {
+    "full1600": {
+      "slots": 9705,
+      "accuracy": 0.9799072642967542,
+      "precision": 0.9839348079161816,
+      "recall": 0.9710477941176471,
+      "fp": 69,
+      "fn": 126,
+      "tp": 4226,
+      "tn": 5284,
+      "fixed": 0,
+      "broken": 0,
+      "p_value": 1.0
+    },
+    "full1920": {
+      "slots": 9705,
+      "accuracy": 0.9819680577022154,
+      "precision": 0.9795637198622273,
+      "recall": 0.9802389705882353,
+      "fp": 89,
+      "fn": 86,
+      "tp": 4266,
+      "tn": 5264,
+      "fixed": 88,
+      "broken": 68,
+      "p_value": 0.06396883785182307
+    },
+    "full2240": {
+      "slots": 9705,
+      "accuracy": 0.983204533745492,
+      "precision": 0.9811624167240983,
+      "recall": 0.9813878676470589,
+      "fp": 82,
+      "fn": 81,
+      "tp": 4271,
+      "tn": 5271,
+      "fixed": 106,
+      "broken": 74,
+      "p_value": 0.010298522711384045
+    },
+    "clahe_full1600": {
+      "slots": 9705,
+      "accuracy": 0.9781555899021123,
+      "precision": 0.9829678021465236,
+      "recall": 0.9680606617647058,
+      "fp": 73,
+      "fn": 139,
+      "tp": 4213,
+      "tn": 5280,
+      "fixed": 43,
+      "broken": 60,
+      "p_value": 0.9621904462068711
+    },
+    "roi1600": {
+      "slots": 9705,
+      "accuracy": 0.9281813498196806,
+      "precision": 0.9856497475418549,
+      "recall": 0.8522518382352942,
+      "fp": 54,
+      "fn": 643,
+      "tp": 3709,
+      "tn": 5299,
+      "fixed": 49,
+      "broken": 551,
+      "p_value": 1.0
+    },
+    "roi1920": {
+      "slots": 9705,
+      "accuracy": 0.9635239567233385,
+      "precision": 0.9837850919651501,
+      "recall": 0.9340533088235294,
+      "fp": 67,
+      "fn": 287,
+      "tp": 4065,
+      "tn": 5286,
+      "fixed": 64,
+      "broken": 223,
+      "p_value": 1.0
+    },
+    "roi2240": {
+      "slots": 9705,
+      "accuracy": 0.9708397733127254,
+      "precision": 0.9842894548916925,
+      "recall": 0.9501378676470589,
+      "fp": 66,
+      "fn": 217,
+      "tp": 4135,
+      "tn": 5287,
+      "fixed": 95,
+      "broken": 183,
+      "p_value": 0.9999999634896318
+    },
+    "clahe_roi1600": {
+      "slots": 9705,
+      "accuracy": 0.9350850077279753,
+      "precision": 0.986663179916318,
+      "recall": 0.8669577205882353,
+      "fp": 51,
+      "fn": 579,
+      "tp": 3773,
+      "tn": 5302,
+      "fixed": 50,
+      "broken": 485,
+      "p_value": 1.0
+    },
+    "clahe_roi1920": {
+      "slots": 9705,
+      "accuracy": 0.9666151468315302,
+      "precision": 0.9857694163048721,
+      "recall": 0.9391084558823529,
+      "fp": 59,
+      "fn": 265,
+      "tp": 4087,
+      "tn": 5294,
+      "fixed": 66,
+      "broken": 195,
+      "p_value": 0.9999999999999999
+    }
+  },
+  "temporal": {
+    "2-1-vote": {
+      "slots": 9705,
+      "accuracy": 0.9785677485832045,
+      "precision": 0.9647824136384029,
+      "recall": 0.98828125,
+      "fp": 157,
+      "fn": 51,
+      "tp": 4301,
+      "tn": 5196,
+      "fixed": 30,
+      "broken": 75,
+      "p_value": 0.9999974741771988
+    },
+    "3-2-vote": {
+      "slots": 9705,
+      "accuracy": 0.9688820195775374,
+      "precision": 0.9709302325581395,
+      "recall": 0.9593290441176471,
+      "fp": 125,
+      "fn": 177,
+      "tp": 4175,
+      "tn": 5228,
+      "fixed": 37,
+      "broken": 176,
+      "p_value": 1.0
+    },
+    "5-3-vote": {
+      "slots": 9705,
+      "accuracy": 0.9553838227717671,
+      "precision": 0.9585771120992277,
+      "recall": 0.9411764705882353,
+      "fp": 177,
+      "fn": 256,
+      "tp": 4096,
+      "tn": 5176,
+      "fixed": 42,
+      "broken": 312,
+      "p_value": 1.0
+    },
+    "3-2-hysteresis": {
+      "slots": 9705,
+      "accuracy": 0.9688820195775374,
+      "precision": 0.9709302325581395,
+      "recall": 0.9593290441176471,
+      "fp": 125,
+      "fn": 177,
+      "tp": 4175,
+      "tn": 5228,
+      "fixed": 37,
+      "broken": 176,
+      "p_value": 1.0
+    },
+    "4-3-hysteresis": {
+      "slots": 9705,
+      "accuracy": 0.9534260690365791,
+      "precision": 0.9575316752698264,
+      "recall": 0.9377297794117647,
+      "fp": 181,
+      "fn": 271,
+      "tp": 4081,
+      "tn": 5172,
+      "fixed": 40,
+      "broken": 329,
+      "p_value": 1.0
+    }
+  },
+  "fusion": {
+    "detector": {
+      "slots": 9705,
+      "accuracy": 0.9878413189077795,
+      "precision": 0.9916395726892708,
+      "recall": 0.9811580882352942,
+      "fp": 36,
+      "fn": 82,
+      "tp": 4270,
+      "tn": 5317,
+      "fixed": 46,
+      "broken": 1,
+      "p_value": 3.410605131648481e-13,
+      "fit_slots": 3352
+    },
+    "all": {
+      "slots": 9705,
+      "accuracy": 0.987017001545595,
+      "precision": 0.9895736793327155,
+      "recall": 0.9813878676470589,
+      "fp": 45,
+      "fn": 81,
+      "tp": 4271,
+      "tn": 5308,
+      "fixed": 42,
+      "broken": 5,
+      "p_value": 1.2289888218219858e-08,
+      "fit_slots": 3352
+    }
+  },
+  "locked": {
+    "version": 3,
+    "selected_on": "team",
+    "source": "full2240",
+    "smoother": [
+      1,
+      1,
+      "vote"
+    ],
+    "fusion": {
+      "columns": "detector",
+      "threshold": 0.5
+    }
+  }
+}

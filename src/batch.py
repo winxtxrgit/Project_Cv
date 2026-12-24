@@ -6,8 +6,8 @@ from pathlib import Path
 
 import cv2
 
-from app import read_regions, runtime
-from evaluate import predict
+from app import read_regions
+from system import system
 
 
 def run(manifest, output):
@@ -27,7 +27,7 @@ def run(manifest, output):
                     if frame is None:
                         raise ValueError(f"Unreadable image: {path}")
                     slots = read_regions(manifest.parent / row["regions"])
-                    states = predict(frame, slots, *runtime())
+                    states = system().frame_states(frame, slots)  # stills: no temporal smoothing
                     for (sid, _, _), state in zip(slots, states):
                         writer.writerow([row["image"], sid, int(state)])
             f.flush()
