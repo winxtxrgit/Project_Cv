@@ -1,191 +1,149 @@
-# Project CV: Parking at a new place
+# Team 6 · นับช่องจอดรถว่างในลานจอดที่ไม่เคยเห็น (CNRPark+EXT)
 
-Computer Vision 312-3305 · Team project (35% ของเกรด) · หัวข้อที่ 6 จาก 10 (ดูทั้งหมดใน `project_options.md`)
+**Computer Vision 312-3305** · Team Project (หัวข้อที่ 6: Parking Slots — CNRPark+EXT)
+อ้างอิงคู่มือทางการ `Team6_Project_Guide_TH.pdf` (ฉบับ 21 ธ.ค. 2026)
 
-ที่มา: Team Project Guide — Vision-in-the-Loop (14 หน้า) และ Lecture 3 สไลด์ 55–63
+## สรุปผลลัพธ์หลัก (CPU-only, ไม่มี GPU)
 
-## ผลระบบที่พัฒนาแล้ว
+ระบบใช้โมเดลฐาน **`yolo11n.pt` ตัวเดียวกับ Baseline ทางการ** (ไม่ได้อัปเกรดขนาดโมเดล) โดยเลือกพารามิเตอร์และฝึกตัวจำแนก Classical CV **เฉพาะบนกล้องปรับค่า (`camera2, 3, 4, 5, 8, 9`) เท่านั้น** ก่อนนำมาวัดผลด้วย `score.py` ฉบับทางการบน **กล้องทดสอบที่ไม่เคยเห็น (`camera1, 6, 7` จำนวน 152 ภาพ)**
 
-ระบบใช้ YOLO26n บน CPU ตรวจรถที่ความละเอียด 1600 แล้วจับคู่กรอบรถกับช่องจอดแบบหนึ่งต่อหนึ่ง เลือกค่าบน PKLot UFPR05 ก่อนทดสอบ ได้ accuracy **97.91% บน PUCPR 102 ภาพ** และ **97.94% บน CNRPark-EXT 108 ภาพจาก 9 กล้อง** รายงานการทดลองมีผลของ tracker, detect และ LBP+kNN รวมทั้งข้อผิดพลาดแยกรายกล้อง ดู [ผลทดลองและวิธีรัน](docs/experiments/README.md)
+| ระบบ / ขั้นตอนการปรับปรุง | Tuning Error (305 ภาพ) | Hard Set (150 ภาพ) | Test `cam1` | Test `cam6` | Test `cam7` | **Test ALL (152 ภาพ)** | ลด Error จาก Baseline | ความเร็ว CPU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Official Baseline** (`run_baseline.py`, YOLO11n 640 + centre) | 17.2% | 82.1% | 61.6% | 32.1% | 23.7% | **35.9%** | — *(เป้า ≤ 21.5%)* | 10.6 FPS |
+| **Classical CV ล้วน (Rule-Based)**: Canny + Sobel (ไม่ใช้ ML) | 23.4% | 49.0% | 27.1% | 21.7% | 23.6% | **23.8%** | −33.7% | 21.7 FPS |
+| **Classical CV ล้วน (Features + LogReg)**: Sobel+Canny+LBP+LAB | 8.8% *(9.7% LOCO)* | 24.9% | 18.9% | 9.1% | 9.1% | **11.5%** | **−68.0%** | **24.1 FPS** |
+| **+Imp 1: YOLO11n Settings** (`imgsz=1024, conf=0.04, iou=0.60`) | 2.5% | 8.7% | 20.9% | 8.3% | 2.4% | **9.0%** | **−74.9%** | 7.8 FPS |
+| **+Imp 2: Geometry Matching** (Lower-80% Overlap + 1-to-1 Hungarian) | 1.8% | 6.2% | **5.1%** | 6.3% | 2.5% | **4.4%** | **−87.7%** | 7.7 FPS |
+| **+Imp 3: Classical LAB-CLAHE** (`clipLimit=2.0, grid=8×8`) | 1.7% | 6.1% | 5.6% | **5.5%** | **1.9%** | **4.0%** | **−88.9%** | 6.3 FPS |
+| **+Imp 4: Final System** (+Classical Low-Conf Texture Verifier) | **1.6%** | **6.1%** | 5.4% | 5.8% | 2.1% | **4.2%** | **−88.3%** | 6.1 FPS |
 
-## สมาชิกกลุ่ม
+> **ผ่านเป้าหมาย (≤ 21.5%) อย่างขาดลอย:** ลด Error บนกล้องที่ไม่เคยเห็นจาก **35.9% → 4.2%** (ลดลง **88.3%** หรือผิดน้อยลงเกือบ **9 เท่า**) โดยรันบน CPU ได้ ~6–7 FPS และโค้ดประมวลผลชุดเดียว (`src/parking_system.py`) ถูกใช้ทั้งใน CLI (`run_system.py`) และเว็บแอป Gradio (`app.py`)
 
-| ชื่อ | GitHub |
-|---|---|
-| นาย อภิสักก์ คงภักดี | [Kong19565](https://github.com/Kong19565) |
-| นาย ธนัท จงธีรธนโชติ | [winxtxrgit](https://github.com/winxtxrgit) (เจ้าของ repo) |
-| นาย สุรเชษฐ์ นรขุน | [ten101popo](https://github.com/ten101popo) |
+![กราฟเปรียบเทียบผลแต่ละขั้นตอน](docs/figures/ablation_comparison.png)
 
-Repo: https://github.com/winxtxrgit/Project_Cv (private)
+---
 
-**การลงทะเบียน:** ส่ง Google Form แล้ว (23 พ.ย. 2026) รอรายชื่อสุดท้ายใน LMS (หนึ่งหัวข้อได้ทีมเดียว ใครส่งก่อนได้ก่อน)
+## สมาชิกกลุ่มและการแบ่งความรับผิดชอบ
 
-## หัวข้อ #6 ตาม Team Project Guide
-
-| | |
-|---|---|
-| ทำอะไร | บอกว่าช่องจอดไหนว่าง ในลานจอดที่ระบบ **ไม่เคยเห็นตอนจูน** |
-| Baseline | Ultralytics `ParkingManagement` (วาดช่องจอดเอง + โมเดลตรวจจับรถที่เทรนมาแล้ว) |
-| ตัววัด | **per-slot accuracy บนลานจอดที่ไม่เคยเห็น** (ความแม่นยำรายช่อง) |
-| จุดที่พัง | มุมกล้องอื่น, ต้นไม้, เงา, ฝน, แสงตอนเย็น |
-
-### ชุดข้อมูล
-
-| ชุด | ใช้ทำอะไร | รายละเอียด | Licence |
-|---|---|---|---|
-| **PKLot** | **จูน/เทรนเท่านั้น** | ภาพประมาณ 12,000 ภาพ จากลานจอด 3 แห่งในบราซิล ถ่ายจากที่สูง ทั้งแดด เมฆ ฝน แต่ละภาพมีไฟล์ XML บอกขอบช่องจอดทุกช่องและสถานะว่าง/ไม่ว่าง | CC BY 4.0 |
-| **CNRPark+EXT** (cnrpark.it) | **ทดสอบเท่านั้น** | ภาพจากกล้อง 9 ตัวของลานจอดหนึ่งแห่งในอิตาลี หลายมุม มีต้นไม้ เงา และแสงเย็น ไฟล์บอกกรอบช่องและสถานะ ต้องดาวน์โหลด **ภาพเต็ม** และ slot labels ไม่ใช่แค่ patch เล็ก ๆ | ODbL 1.0 (ต้องให้เครดิต) |
-
-⚠️ **ห้ามใช้กล้องของ CNRPark+EXT ในการจูนเด็ดขาด** เพราะเป็นตัวแทน "ลานที่ไม่เคยเห็น"
-
-### ข้อมูลในเครื่อง (`data/` ไม่ขึ้น Git ต้องดาวน์โหลดเอง)
-
-```
-data/
-├── PKLot/PKLot/PKLot/            # 12,417 ภาพ 1280×720 + XML ต่อภาพ (ไม่ได้โหลด PKLotSegmented)
-│   ├── UFPR04/  Sunny|Cloudy|Rainy/<วันที่>/<วันที่_เวลา>.jpg + .xml   (3,791 ภาพ)
-│   ├── UFPR05/  ...                                                     (4,152 ภาพ)
-│   └── PUCPR/   ...                                                     (4,474 ภาพ)
-└── CNRPark-EXT/
-    ├── FULL_IMAGE_1000x750/SUNNY|OVERCAST|RAINY/<วันที่>/camera1..9/<วันที่_เวลา>.jpg   (4,278 ภาพ)
-    ├── camera1.csv … camera9.csv  # กรอบช่องจอด SlotId,X,Y,W,H
-    └── CNRPark+EXT.csv            # สถานะว่าง/ไม่ว่างของแต่ละช่องในแต่ละเวลา
-```
-
-ข้อสังเกต:
-- PKLot: XML แต่ละช่องมี `occupied` (0/1), `rotatedRect` และ `contour` 4 จุด ถ่ายทุก 5 นาที มี 1 ภาพที่ไม่มี XML (`PUCPR/Sunny/2012-11-06/2012-11-06_18_48_46.jpg`) ให้ข้ามไป
-- CNRPark+EXT: ถ่ายทุก 30 นาที กรอบใน `cameraN.csv` ใช้พิกัดของภาพความละเอียดเดิม 2592×1944 ต้อง **ย่อด้วยสัดส่วน 1000/2592** ให้ตรงกับภาพ 1000×750
-- ดาวน์โหลด: PKLot `http://www.inf.ufpr.br/vri/databases/PKLot.tar.gz` (4.9 GB), CNR-EXT `https://github.com/fabiocarrara/deep-parking/releases/download/archive/CNR-EXT_FULL_IMAGE_1000x750.tar` (1.1 GB) และ `.../CNRPark+EXT.csv`
-
-กฎข้อมูล:
-- ดาวน์โหลดเฉพาะส่วนที่ต้องใช้ ใช้ในวิชานี้เท่านั้น และให้เครดิตในรายงาน
-- **ห้ามอัปโหลดชุดข้อมูลขึ้นเว็บสาธารณะ** (`.gitignore` กันโฟลเดอร์ `data/` ไว้แล้ว)
-- **ห้ามถ่ายวิดีโอในทางเดิน ลานจอดรถ หรือพื้นที่สาธารณะ** ถ้าจำเป็นต้องถ่ายเอง ให้ถ่ายเฉพาะเพื่อนที่ยินยอม ในห้องเรียน
-
-## ไทม์ไลน์และคะแนน
-
-| สัปดาห์ | Milestone | สิ่งที่ต้องแสดง | คะแนน |
-|---|---|---|---|
-| 3 | เลือกหัวข้อ | ลงทะเบียนครบ 3 คน, หัวข้อยืนยันใน LMS, เริ่มงาน | — |
-| 4 | Baseline รันได้ | รันบนโน้ตบุ๊ก และวัดผลบนชุดทดสอบกลาง | — |
-| 5 | **M1: Plan + baseline** | นำเสนอ 5 นาที (6 ข้อด้านล่าง) | 3% |
-| 7 | **M2: Prototype** | ชุดทดสอบของทีมเอง **≥ 100 ตัวอย่างที่ติดป้ายแล้ว**, ผล baseline บนชุดนั้น, จุดพัง 3 แบบหลัก | 7% |
-| 11 | **M3: Alpha** | ปรับปรุงเสร็จ **อย่างน้อย 2 อย่าง** พร้อมตัวเลขก่อน → หลัง และ experiment log | 7% |
-| 13 | Beta + test report | ระบบเกือบเสร็จและทดสอบแล้ว รับ feedback ก่อน Demo Day | (checkpoint) |
-| 14 | **Demo Day** | เดโมสด รัน baseline กับระบบเราบนชุดทดสอบลับ, โปสเตอร์ตัวเลข baseline → final | 10% |
-| 14 | **Final report** | ปรับปรุงครบ 3+ อย่าง, experiment log, failure gallery, deployment design, AI use note, code repository | 8% |
-| 14 | **Oral defense** (รายบุคคล) | แต่ละคนอธิบายระบบและส่วนที่ทีมแก้ | 5% |
-
-หลังแต่ละ milestone จะได้ผลหนึ่งใน 3 แบบ:
-- **Approved:** ทำต่อ
-- **Approved with changes:** แก้ 2–3 จุดภายใน 1 สัปดาห์ (หักคะแนนเล็กน้อย)
-- **Resubmit:** ส่งใหม่ภายใน 1 สัปดาห์ ได้สูงสุด 60% ของ milestone นั้น
-
-### ชุดทดสอบ 3 ชุด
-
-| ชุด | ใครทำ | เมื่อไร | ใช้ทำอะไร |
-|---|---|---|---|
-| Common test set | อาจารย์ | ก่อนสัปดาห์ 4 (พร้อม scoring script ใน LMS) | วัด baseline และตั้งเป้า |
-| ชุดทดสอบของทีม (≥ 100 ตัวอย่าง) | ทีมเรา | ภายในสัปดาห์ 7 | หาจุดพังและทดสอบการแก้ |
-| Hidden test set | อาจารย์ | Demo Day เท่านั้น | ตรวจขั้นสุดท้าย |
-
-**เป้าหมาย:** error ≤ error ของ baseline × 0.6 (เช่น 30% → 18%)
-การปรับปรุงไม่จำเป็นต้องเป็นความแม่นยำอย่างเดียว ความเร็ว (FPS บนโน้ตบุ๊กธรรมดา), ทำงานได้ทั้งกลางวันและกลางคืน หรือ false alarm น้อยลง ก็นับ ทดสอบอย่างซื่อตรงแล้วได้ผลดีขึ้นนิดเดียว ได้คะแนนดีกว่าอ้างผลใหญ่บนตัวอย่างง่าย ๆ
-
-## สิ่งที่ระบบสุดท้ายต้องมี (ตรวจใน Final report และ Demo Day)
-
-- [ ] รัน **live** จาก webcam หรือไฟล์วิดีโอ เป็น **Gradio web app** ที่เปิดผ่าน share link ได้ (สอน Gradio สัปดาห์ 12)
-- [ ] ใช้เทคนิค **3 จาก 6 ด้าน** ของวิชา โดยต้องมี **เทคนิคคลาสสิกอย่างน้อย 1** และ **ML อย่างน้อย 1**
-- [ ] **เปรียบเทียบ** วิธีคลาสสิกกับโมเดล pretrained บนงานเดียวกัน 1 ครั้ง
-- [ ] **Deployment design** บนกระดาษสำหรับสถานที่จริง 1 แห่ง: สเก็ตช์, ตำแหน่ง/ความสูง/มุมกล้อง, แสง, ความละเอียด, FPS, จุดที่รู้ว่าจะพัง
-- [ ] โค้ดใน **Git repository** ที่มี README ให้นักศึกษาคนอื่นรันบนโน้ตบุ๊กที่ไม่มี GPU ได้
-- [ ] รันบน **CPU** และรายงาน **FPS**
-- [ ] รายงานมี **AI use note**: AI เขียนอะไร และทีมแก้อะไร
-- [ ] ลบวิดีโอดิบที่มีคนอยู่ หลังจบโปรเจกต์
-
-## การปรับปรุง 3 อย่าง (ต้องมาจาก 3 เส้นทางที่ต่างกัน)
-
-| เส้นทาง | ตามไกด์ | ไอเดียสำหรับหัวข้อ parking |
+| ชื่อ-นามสกุล | GitHub | ความรับผิดชอบหลัก (ทุกคนอธิบายได้ทั้งระบบ) |
 |---|---|---|
-| **ข้อมูลที่ติดป้ายเอง** | ติดป้ายภาพเคสยากอย่างน้อย 300 ภาพ แล้ว fine-tune | PKLot มีป้ายช่องจอดให้แล้ว เลือกภาพเคสยาก (ฝน เงา มุมแปลก) มา fine-tune ตัวตรวจจับรถ หรือเทรนตัวจำแนกรายช่อง (ถามอาจารย์ว่าใช้ป้ายของ PKLot นับเป็น "ข้อมูลที่ติดป้ายเอง" ได้ไหม) |
-| **เทคนิคคลาสสิกจากวิชา** | filtering, Hough, texture/shape features, homography, tracking | ตัดภาพทีละช่องแล้วจำแนกด้วย **LBP + kNN แบบ Lab 2** (ทนต่อความสว่างที่เปลี่ยน), CLAHE/gamma สำหรับแสงเย็นและเงา, homography ปรับมุมกล้องให้ช่องจอดตรง |
-| **กล้องและแสง** | ตำแหน่ง มุม หรือแสงที่ดีขึ้น ทดสอบใน field lab สัปดาห์ 8 | ทดลองใน field lab ตามที่อาจารย์จัด |
-| **ตรรกะตามเวลา** | smoothing หลายเฟรม, กฎที่ใช้ tracking | โหวตสถานะช่องจากหลายภาพติดกัน (ต้องเช็กก่อนว่าภาพในชุดข้อมูลถ่ายต่อเนื่องถี่แค่ไหน) |
-| ตรรกะที่ดีขึ้น (ทั่วไป) | | ตัดสินจากสัดส่วนพื้นที่ที่กรอบรถทับช่อง แทนการดูแค่จุดกลาง |
+| **นาย อภิสักก์ คงภักดี** | [Kong19565](https://github.com/Kong19565) | Ground Truth (`make_gt.py`), Failure Analysis + Hard Set, **Improvement 1** (YOLO11n Resolution & Confidence Tuning) |
+| **นาย ธนัท จงธีรธนโชติ** | [winxtxrgit](https://github.com/winxtxrgit) | **Improvement 2** (Lower-Body Overlap + 1-to-1 Hungarian Matching), Architecture & Gradio Web App (`app.py`) |
+| **นาย สุรเชษฐ์ นรขุน** | [ten101popo](https://github.com/ten101popo) | **Improvement 3 & 4** (Classical CV: LAB-CLAHE, Sobel/Canny/LBP/LAB Features & Low-Conf Verifier), Classical vs Model Comparison, Final Report & Testing |
 
-**ไม่นับ:** เปลี่ยนไปใช้โมเดลที่ใหญ่ขึ้น หรือ cloud API (ถือเป็น baseline ใหม่)
-ถ้าวิธีไหนทำให้แย่ลง ให้เก็บไว้ใน experiment log พร้อมตัวเลขและเหตุผล ผลลบที่ซื่อตรงก็ได้คะแนน
+---
 
-## สิ่งที่ต้องทำ: สัปดาห์ 3–5
+## โครงสร้างไฟล์ใน Repository
 
-**สัปดาห์ 3 → 4: เริ่มโปรเจกต์ (เมื่อหัวข้อขึ้นใน LMS แล้ว)**
-- [x] ลงทะเบียน Google Form
-- [x] สร้าง Git repository ของทีม
-- [ ] อ่านหัวข้อ 6 ในไกด์อีกรอบอย่างละเอียด
-- [x] ดาวน์โหลด PKLot และ CNRPark+EXT (เฉพาะส่วนที่ต้องใช้) แล้วเปิดดูไฟล์
-- [x] ติดตั้ง Ultralytics แล้วรัน `ParkingManagement` กับภาพหรือคลิปเดียว (AI เขียนโค้ดได้ แต่ต้องเข้าใจทุกบรรทัด)
-- [ ] ดูผล baseline หลาย ๆ ภาพ แล้วจด **เคสยาก 3 แบบ** ที่พัง
+```text
+Project_Cv/
+├── make_gt.py                   # สร้างไฟล์ Ground Truth (gt_tuning.csv=4,441, gt_test.csv=2,944)
+├── run_baseline.py              # [ห้ามแก้] Baseline ทางการของอาจารย์ (YOLO11n)
+├── score.py                     # [ห้ามแก้] สคริปต์ให้คะแนนทางการของอาจารย์
+├── tuning_list.txt              # รายชื่อภาพปรับค่า 305 ภาพ (กล้อง 2, 3, 4, 5, 8, 9)
+├── test_list.txt                # [ห้ามแก้] รายชื่อภาพทดสอบ 152 ภาพ (กล้อง 1, 6, 7)
+├── hard_list.txt                # Hard Set 150 ภาพยากจากกล้องปรับค่า
+├── experiment_log.csv           # บันทึกการทดลองทุกครั้ง (ทั้งที่ keep และ drop)
+├── analyze_failures.py          # วิเคราะห์จุดพังของ Baseline และสร้าง Failure Gallery
+├── train_classical.py           # ฝึกโมเดล Classical CV เฉพาะกล้องปรับค่า (2, 3, 4, 5, 8, 9)
+├── run_system.py                # รันระบบสุดท้ายกับรายการภาพใดก็ได้ (พร้อมรับ Hidden Test Set)
+├── app.py                       # เว็บแอป Gradio (ใช้ src/parking_system.py ชุดเดียวกับ run_system.py)
+├── src/
+│   └── parking_system.py        # โมดูลประมวลผลกลาง (Single Source of Truth)
+├── models/
+│   └── classical_slot_clf.joblib # โมเดล Classical CV ขนาด ~10 KB (ฝึกจากกล้อง 2,3,4,5,8,9 เท่านั้น)
+├── tests/
+│   └── test_occupancy.py        # Unit tests (8 กรณีทดสอบ)
+├── docs/
+│   ├── Final_Report_Team6.md    # รายงานฉบับสมบูรณ์ (ครบทั้ง 8 หัวข้อ + Deployment Design + AI Note)
+│   ├── Final_Report_Team6.pdf   # ไฟล์ PDF สำหรับส่งใน Persevere LMS
+│   ├── M1_Summary.md            # สรุปสไลด์นำเสนอ Milestone 1
+│   ├── Oral_Defense_Guide.md    # แนวคำถาม-คำตอบสำหรับสอบปากเปล่ารายบุคคล
+│   └── figures/                 # กราฟ, ภาพ Before-After และ Failure Gallery
+└── requirements.txt             # รายการแพ็กเกจ Python สำหรับรันบนโน้ตบุ๊ก CPU
+```
 
-**สัปดาห์ 4: วัด baseline**
-- [ ] ดาวน์โหลด common test set และ scoring script จาก LMS
-- [ ] รัน baseline บนชุดทดสอบกลางทั้งหมด แล้วรัน scoring script ได้ error
-- [ ] คำนวณเป้า: error × 0.6
-- [ ] บันทึกตัวเลขและคำสั่งที่ใช้ไว้ใน repo
+---
 
-**ก่อนสัปดาห์ 5: เตรียม M1** (สไลด์เดียวพอ อัปโหลดเข้า LMS ก่อนเข้าเรียน)
-1. สมาชิก, หมายเลขหัวข้อ และเหตุผลที่เลือก
-2. ชุดข้อมูล: ลิงก์, licence, ขนาด, ดาวน์โหลดอะไรมาบ้าง
-3. Baseline: เดโมสด ๆ บนโน้ตบุ๊ก
-4. error ของ baseline บนชุดทดสอบกลาง + เป้าหมาย (× 0.6)
-5. เคสยาก 3 แบบที่ baseline พัง (ภาพหน้าจอหรือคลิป)
-6. ความเสี่ยงใหญ่ที่สุดตอนนี้ (ข้อมูล, เครื่อง, ทักษะ, เวลา ...) คำถามที่ไกด์ไม่ได้ตอบ ให้ใส่ไว้ตรงนี้
+## วิธีติดตั้งและรันบนโน้ตบุ๊กที่ไม่มี GPU (CPU-only)
 
-นำเสนอ: พูด 3 นาที + ตอบคำถาม 2 นาที เรียงตามหมายเลขหัวข้อ เปิดโน้ตบุ๊กพร้อม baseline ที่รันอยู่
-
-## งาน 4 ด้าน (แบ่งกันในทีม ทุกคนต้องอธิบายได้ทั้งระบบ)
-
-| ด้าน | ผู้รับผิดชอบ |
-|---|---|
-| Vision | (ยังไม่กำหนด) |
-| ML | (ยังไม่กำหนด) |
-| Web/UI integration (Gradio) | (ยังไม่กำหนด) |
-| Testing/docs | (ยังไม่กำหนด) |
-
-## รัน baseline
+### 1. ติดตั้งสภาพแวดล้อม Python (แนะนำ Python 3.11)
 
 ```bash
-pip install ultralytics opencv-python   # ใช้ ultralytics 8.4.216 ตอนทดสอบ
-python src/baseline_demo.py             # รันจากโฟลเดอร์ Project_Cv
+python -m venv .venv
+
+# Windows (PowerShell)
+.\.venv\Scripts\Activate.ps1
+# หรือ macOS / Linux
+# source .venv/bin/activate
+
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
 ```
 
-สคริปต์แปลงป้ายช่องจอดของชุดข้อมูลเป็น JSON ของ ParkingManagement แล้วรันกับ 1 ภาพจาก PKLot และ 1 ภาพจาก CNRPark-EXT ใน 2 โหมด ผลภาพอยู่ใน `outputs/` (กรอบ **แดง = ว่าง**, **เขียว = ไม่ว่าง** ตามสีของ Ultralytics) โมเดลตั้งต้นคือ `yolo26n.pt` (โหลดอัตโนมัติ)
+### 2. ดาวน์โหลดชุดข้อมูล CNRPark+EXT (ไม่ขึ้น Git ตามกฎวิชา)
 
-ผลครั้งแรก (23 พ.ย. 2026, 1 ภาพต่อชุด ยังไม่ใช่ตัวเลขทางการ ตัวเลขจริงต้องวัดบน common test set):
+ดาวน์โหลด 2 ไฟล์จาก http://cnrpark.it/ (ODbL v1.0) แล้วแตกไฟล์วางไว้ที่ `data/CNRPark-EXT/`:
+- `CNRPark+EXT.csv` (18.1 MB)
+- `CNR-EXT_FULL_IMAGE_1000x750.tar` (1.1 GB)
 
-| ภาพ | โหมด | รถที่ตรวจเจอ | ช่องไม่ว่างจริง | baseline บอกไม่ว่าง | per-slot accuracy |
-|---|---|---|---|---|---|
-| PKLot UFPR04 Sunny | track (ค่าเริ่มต้น) | 0 | 27/28 | 0 | 3.6% |
-| PKLot UFPR04 Sunny | detect (`tracker=None`) | 21 | 27/28 | 8 | 32.1% |
-| CNR-EXT camera1 Sunny | track (ค่าเริ่มต้น) | 2 | 8/35 | 1 | 80.0% |
-| CNR-EXT camera1 Sunny | detect (`tracker=None`) | 11 | 8/35 | 6 | 94.3% |
+```text
+data/CNRPark-EXT/
+├── CNRPark+EXT.csv
+├── camera1.csv ... camera9.csv
+└── FULL_IMAGE_1000x750/SUNNY|OVERCAST|RAINY/<วันที่>/camera1..9/<วันที่_เวลา>.jpg
+```
 
-สิ่งที่เจอ:
-- **โหมด track ทิ้งรถเกือบหมดในภาพนิ่ง:** ค่าเริ่มต้นของ ParkingManagement ใช้ tracker ซึ่งออกแบบมาสำหรับวิดีโอ ในเฟรมแรก tracker ยังไม่ยืนยัน track ส่วนใหญ่ จึงไม่ส่งกรอบรถออกมา ชุดข้อมูลของเราเป็นภาพนิ่ง ต้องถามอาจารย์ว่า scoring script รัน baseline แบบไหน
-- **PKLot: รถที่อยู่ไกลกล้องตรวจไม่เจอ** แถวด้านหลังมีรถเต็มแต่ YOLO (ขนาดภาพ 640) ไม่เจอ (เคสยากที่ 1)
-- **CNR: รถที่โดนเงาต้นไม้บังหรืออยู่ในเงาตรวจไม่เจอ** (เคสยากที่ 2)
-- **accuracy ของ CNR ดูสูงเพราะช่องส่วนใหญ่ว่าง** (27/35 ว่าง) ถ้าระบบตอบ "ว่าง" ทุกช่องก็ได้ 77% แล้ว ควรดู precision/recall ของช่องไม่ว่างด้วย
+### 3. สร้าง Ground Truth และตรวจตัวเลขให้ตรงคู่มือ
 
-ภาพผลลัพธ์ (แดง = ว่าง, เขียว = ไม่ว่าง) เก็บไว้ใน `docs/baseline/`:
+```bash
+python make_gt.py data/CNRPark-EXT tuning_list.txt gt_tuning.csv
+# -> Wrote 305 rows -> gt_tuning.csv | total free slots = 4,441
 
-| | track (ค่าเริ่มต้น) | detect (`tracker=None`) |
-|---|---|---|
-| PKLot | ![](docs/baseline/pklot_baseline_track.jpg) | ![](docs/baseline/pklot_baseline_detect.jpg) |
-| CNR-EXT | ![](docs/baseline/cnr_baseline_track.jpg) | ![](docs/baseline/cnr_baseline_detect.jpg) |
+python make_gt.py data/CNRPark-EXT test_list.txt gt_test.csv
+# -> Wrote 152 rows -> gt_test.csv   | total free slots = 2,944
+```
 
-## baseline ทำงานยังไง
+### 4. รัน Baseline ทางการ และระบบสุดท้าย (พร้อมตรวจคะแนนด้วย `score.py`)
 
-1. วาดกรอบช่องจอดแต่ละช่องเองครั้งเดียว (Ultralytics มีเครื่องมือ `ParkingPtsSelection` ให้คลิกวาด แล้วบันทึกเป็นไฟล์ JSON)
-2. YOLO ตรวจหารถในภาพ
-3. ถ้าจุดกลางกรอบรถตกอยู่ในช่องไหน ช่องนั้นถือว่า "ไม่ว่าง"
+```bash
+# 4.1 Baseline ทางการ (ห้ามแก้ไฟล์)
+python run_baseline.py data/CNRPark-EXT test_list.txt outputs/pred_baseline_test.csv
+python score.py gt_test.csv outputs/pred_baseline_test.csv
 
-ข้อสังเกต: CNRPark+EXT และ PKLot มีกรอบช่องจอดอยู่ในไฟล์ป้ายแล้ว น่าจะแปลงเป็น JSON ของ Ultralytics ได้เลย ไม่ต้องวาดเองทีละช่อง
+# 4.2 ระบบสุดท้ายของทีม (ใช้โค้ดเดียวกันรองรับชุดทดสอบซ่อนวัน Demo Day โดยไม่อ่านไฟล์ label ใดๆ)
+python run_system.py data/CNRPark-EXT test_list.txt outputs/pred_final_test.csv
+python score.py gt_test.csv outputs/pred_final_test.csv
+
+# สามารถเลือกโหมดอื่นเพื่อรันซ้ำตารางทดลองได้:
+# --mode baseline | classical_rule | classical_logreg | yolo_tuned | yolo_overlap | yolo_overlap_clahe | final
+```
+
+### 5. เปิดเว็บแอป Gradio (เดโมสด / แชร์ลิงก์)
+
+```bash
+python app.py            # เปิดในเครื่องที่ http://127.0.0.1:7860
+python app.py --share    # สร้างลิงก์สาธารณะชั่วคราวสำหรับ Demo Day
+```
+
+รองรับ 3 แท็บ: **ตรวจภาพนิ่ง**, **เทียบ Official Baseline vs Final System แบบคู่กัน**, และ **ประมวลผลวิดีโอ / กล้องสด (Webcam)**
+
+### 6. รัน Unit Tests และการฝึก Classical Model ซ้ำ
+
+```bash
+pytest -v
+python train_classical.py data/CNRPark-EXT tuning_list.txt
+```
+
+---
+
+## เอกสารประกอบการส่งงาน
+
+- **รายงานฉบับสมบูรณ์:** [docs/Final_Report_Team6.md](docs/Final_Report_Team6.md) (และไฟล์ PDF `docs/Final_Report_Team6.pdf`)
+- **บันทึกการทดลอง:** [experiment_log.csv](experiment_log.csv)
+- **สไลด์ / สรุป Milestone 1:** [docs/M1_Summary.md](docs/M1_Summary.md)
+- **คู่มือเตรียมสอบปากเปล่ารายบุคคล:** [docs/Oral_Defense_Guide.md](docs/Oral_Defense_Guide.md)
+
+## อ้างอิงชุดข้อมูล (Licence: ODbL v1.0)
+
+> Amato, G., Carrara, F., Falchi, F., Gennaro, C., Meghini, C., & Vairo, C. (2017). Deep learning for decentralized parking lot occupancy detection. *Expert Systems with Applications*, 72, 327–334. https://doi.org/10.1016/j.eswa.2016.10.055

@@ -26,5 +26,7 @@ runs/
 # Course documents from the teacher (keep local)
 *.pdf
 
-# Outputs from runs
+# Outputs and local submission archives
 outputs/
+submissions/
+.pytest_cache/
